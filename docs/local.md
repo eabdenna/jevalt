@@ -1,6 +1,6 @@
 ---
 description: Install and run JevAlt GGUF models on a local CPU, configure memory use, call the Jev-compatible server and secure exposed endpoints.
-lastmod: 2026-12-25
+lastmod: 2026-12-27
 ---
 
 # Run it locally
@@ -12,10 +12,10 @@ pip install "jevalt[serve,gguf] @ git+https://github.com/mertkayacs/jevalt"
 ```
 
 ```bash
-jevalt serve --model eschatialabs/Deem-4B-GGUF --file Deem-4B-Q4_K_M.gguf
+jevalt serve --model eschatialabs/Deem-4B-GGUF --file Deem-4B-Q4_K_M.gguf --ctx 4096
 ```
 
-`jevalt serve` downloads the file once, loads it with llama.cpp and listens on `http://127.0.0.1:8000`. Use `--model eschatialabs/Karar-4B-GGUF --file Karar-4B-Q4_K_M.gguf` for Turkish or `--model eschatialabs/Wahler-4B-GGUF --file Wahler-4B-Q4_K_M.gguf` for German.
+`jevalt serve` downloads the file once, loads it with llama.cpp and listens on `http://127.0.0.1:8000`. `--ctx 4096` sets the 4k context that the memory figure above was measured with. Leave it out and the server uses its 8192-token default, which was not part of that measurement and needs more memory for the attention layers (see [Memory and speed](#memory-and-speed)). Use `--model eschatialabs/Karar-4B-GGUF --file Karar-4B-Q4_K_M.gguf` for Turkish or `--model eschatialabs/Wahler-4B-GGUF --file Wahler-4B-Q4_K_M.gguf` for German.
 
 Pass `--revision` with a branch, tag or commit to pin the model and its `calibration.json`:
 
