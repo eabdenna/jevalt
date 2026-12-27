@@ -149,10 +149,10 @@ With Python 3.11 or newer, install the package with the server and llama.cpp ext
 
 ```sh
 pip install "jevalt[serve,gguf] @ git+https://github.com/mertkayacs/jevalt"
-jevalt serve
+jevalt serve --ctx 4096
 ```
 
-The first run downloads Deem-4B's Q4_K_M build (2.71 GB) from Hugging Face and listens on `http://127.0.0.1:8000`. In another terminal, send a support ticket:
+The first run downloads Deem-4B's Q4_K_M build (2.71 GB) from Hugging Face and listens on `http://127.0.0.1:8000`. `--ctx 4096` sets the 4k context that the memory figure under Requirements was measured with. Without it, `jevalt serve` uses its 8192-token default. In another terminal, send a support ticket:
 
 ```sh
 curl -s http://127.0.0.1:8000/v1/systemone -H 'Content-Type: application/json' -d '{
@@ -184,7 +184,7 @@ On a GPU, install the `hf` extra and run `jevalt serve --backend hf --model esch
 ### Requirements
 
 - Python 3.11 or newer. CI runs the tests on 3.11 and 3.13.
-- About 3 GB of free RAM for a Q4_K_M build: each one peaked at 3.03 to 3.04 GB with a 4k context. A GPU is optional.
+- About 3 GB of free RAM for a Q4_K_M build: each one peaked at 3.03 to 3.04 GB with a 4k context (`--ctx 4096`). A GPU is optional.
 - 2.71 GB of disk per Q4_K_M file. The Q5_K_M (3.08 GB) and Q8_0 (4.48 GB) builds sit in the same Hugging Face repos.
 - Extras: `serve` adds FastAPI and Uvicorn, `gguf` adds llama-cpp-python, `hf` adds PyTorch and Transformers.
 
